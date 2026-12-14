@@ -23,5 +23,6 @@ Playing around with Baremetal Embedded Programming in MCU's such as ESP32, STM32
 
 ## References
 - [Introduction to Baremetal on the Arduino UNO](https://www.hackster.io/milanistef/introduction-to-bare-metal-programming-in-arduino-uno-f3e2b4#toc-install-the-tools-2)
+- [AVR Libc Documentation](https://www.nongnu.org/avr-libc/user-manual/index.html)
 - Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet (To get a general idea of the chip)
 </details>
