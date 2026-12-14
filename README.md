@@ -11,8 +11,10 @@ Playing around with Baremetal Embedded Programming in MCU's such as ESP32, STM32
 
 > I started with the ATMEGA328P because it is relatively simple, and doesn't have too many instructions. I do not intend on thoroughly covering the chip in its entire functionality, this is simply a gateway into a broader horizon.
 
+[Source code](https://github.com/Pastifier/Embedded-BareMetal/tree/main/BlinkLed)
+
 ## AI Usage
-None
+- Google AI summary
 
 ## Learning outcomes
 - avr-gcc and avrdude usage (basic)
