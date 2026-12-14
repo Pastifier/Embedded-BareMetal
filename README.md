@@ -19,6 +19,7 @@ Playing around with Baremetal Embedded Programming in MCU's such as ESP32, STM32
 ## Learning outcomes
 - avr-gcc and avrdude usage (basic)
 - Working with registers directly, although, it is one-to-one with PIC on MPLAB XC8 as far as I can tell, so not much new here
+- `$HOME/.avrduderc` to set defaults
 
 ## References
 - [Introduction to Baremetal on the Arduino UNO](https://www.hackster.io/milanistef/introduction-to-bare-metal-programming-in-arduino-uno-f3e2b4#toc-install-the-tools-2)
