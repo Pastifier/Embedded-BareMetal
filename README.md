@@ -1,2 +1,24 @@
 # Embedded-BareMetal
-Playing around with Baremetal Embedded MCU's such as ESP32, STM32, and ATMEGA/PIC. Why? Because I love firmware; sue me.
+Playing around with Baremetal Embedded Programming in MCU's such as ESP32, STM32, and ATMEGA/PIC. Why? Because I love firmware; sue me.
+> [!NOTE]
+> I do have experience working with Arduino, PIC, ESP32, Jetson Orin Nano, and RPi (in their respective environments), not to mention systems-level programming in C. This is NOT a guide, nor is it an accurate representation of someone who'd be doing this from scratch, only a document-and-showcase.
+
+# Projects
+
+<details>
+  <summary>Arduino UNO (ATMEGA328P): Blink On-Board LED</summary>
+
+
+> I started with the ATMEGA328P because it is relatively simple, and doesn't have too many instructions. I do not intend on thoroughly covering the chip in its entire functionality, this is simply a gateway into a broader horizon.
+
+## AI Usage
+None
+
+## Learning outcomes
+- avr-gcc and avrdude usage (basic)
+- Working with registers directly, although, it is one-to-one with PIC on MPLAB XC8 as far as I can tell, so not much new here
+
+## References
+- [Introduction to Baremetal on the Arduino UNO](https://www.hackster.io/milanistef/introduction-to-bare-metal-programming-in-arduino-uno-f3e2b4#toc-install-the-tools-2)
+- Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet (To get a general idea of the chip)
+</details>
