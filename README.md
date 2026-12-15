@@ -47,8 +47,8 @@ Playing around with Baremetal Embedded Programming in MCU's such as ESP32, STM32
 - Installing the correct driver using zadig
 
 ## Media
-![First test](./Assets/FirstDataGraph.png)
-![Using logic analyzer to read very fast signals](./Assets/VeryFast.png)
+![First test](./Assets/LogicAnalyzer/FirstDataGraph.png)
+![Using logic analyzer to read very fast signals](./Assets/LogicAnalyzer/VeryFast.png)
 
 ## References
 - [Arduino UNO Pinout](https://content.arduino.cc/assets/A000066-full-pinout.pdf)
