@@ -1,0 +1,19 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/avr-gcc",
+      "-mmcu=atmega328p",
+      "-DF_CPU=16000000UL",
+      "-Os",
+      "-Wall",
+      "-Wextra",
+      "-c",
+      "-o",
+      "obj/main.o",
+      "src/main.c"
+    ],
+    "directory": "/home/pastifier/Desktop/projects/learning/C/Embedded-BareMetal/LogicAnalyzer",
+    "file": "/home/pastifier/Desktop/projects/learning/C/Embedded-BareMetal/LogicAnalyzer/src/main.c",
+    "output": "/home/pastifier/Desktop/projects/learning/C/Embedded-BareMetal/LogicAnalyzer/obj/main.o"
+  }
+]
