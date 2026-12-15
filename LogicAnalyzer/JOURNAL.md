@@ -16,11 +16,11 @@ Problem: AAand right off the bat, it doesn't recognise my logic analyzer with an
 Fix: Use Zadig to install the driver. Now, I'll try creating the sketch
 
 I tested with cycles that can be verified using your eyes, and it was quite accurate!
-![First test](./Assets/LogicAnalyzer/FirstDataGraph.png)
+![First test](../Assets/LogicAnalyzer/FirstDataGraph.png)
 Now, I'm going to test cycles that are impossible to verify with your eyes
-![Using logic analyzer to read very fast signals](./Assets/LogicAnalyzer/VeryFast.png)
+![Using logic analyzer to read very fast signals](../Assets/LogicAnalyzer/VeryFast.png)
 
 Additionally, I tested all of them one-by-one to verify that noon.com didn't rip me off (they didn't!)
 ...
 Now, I just _have_ to test them all at once don't I? x3
-![Testing all pins with alternating signals](./Assets/LogicAnalyzer/AllPins.png)
+![Testing all pins with alternating signals](../Assets/LogicAnalyzer/AllPins.png)
