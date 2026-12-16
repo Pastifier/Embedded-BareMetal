@@ -16,7 +16,7 @@ SRC         := main.c ringbuffer.c
 SRCS        := $(addprefix $(SRC_DIR)/, $(SRC))
 OBJS        := $(addprefix $(OBJ_DIR)/, $(SRC:.c=.o))
 
-NAME        := firmware # OCD........
+NAME        := firmware
 
 .PHONY: all clean upload
 
