@@ -56,3 +56,5 @@ dkms.conf
 
 # vim/nvim
 *.swp
+compile_commands.json
+clangd
