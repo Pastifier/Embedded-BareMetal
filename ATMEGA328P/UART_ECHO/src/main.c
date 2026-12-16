@@ -1,6 +1,7 @@
 #include <avr/io.h>
 #include <avr/sfr_defs.h>
 #include <stdint.h>
+#include <util/delay.h>
 
 static void uart115200(void) {
 #define BAUD 9600
@@ -39,6 +40,9 @@ void UART_sendstr(
 
 int main(void) {
   UART_init();
+  _delay_ms(2000);
+  // while (1)
+  UART_sendstr("ABCDE");
   while (1)
-    UART_sendstr("AB");
+    ;
 }

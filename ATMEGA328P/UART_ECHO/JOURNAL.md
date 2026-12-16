@@ -38,3 +38,26 @@ initialization.
 - I found a code snippet which helped in writing the init, but after ages of reading. Next time, look for a code example if available before reading too much lol
 
 - Stopping for now and committing.
+
+- I'm not satisfied with my understanding of the BAUD rate calculations, especially because the logic analyzer isn't showing values that make sense. Need to debug:
+-- The mode is asynchronous, so I'm going to have the mcu wait for a few seconds and start the capture before the first start bit.
+-- It worked! Make-a-sensei, make-a-sensei :)
+
+- Okay, I don't have internet right now, so I don't really know what a ring buffer *actually* is, HOWEVER, it seems to me that it would look something like this:
+```
+buff
+ [ 0xA 0xB 0xC ... 0xF ]
+    ^
+   ptr
+```
+Where `ptr` is used to write in a spot, and then it gets incremented until it reaches 0xF. In general terms, that would be:
+```
+ptr = startidx
+write_to_buffer(ptr)
+# inside write_to_buffer()
+> ...
+> ptr = (ptr + 1) % size
+```
+I guess I'll start with a minimal API for it, and then when I get a fuller picture of the ISR's that I'm going to write, I'll use the API... I wonder if those operations are gonna be atomic, I don't wanna assume anything lol
+
+- Let me just commit the successful test first and then start implementing.
