@@ -45,13 +45,16 @@ initialization.
 ![Transmit Success](../../Assets/UARTEchoDriver/TransmitSuccess.png)
 
 - Okay, I don't have internet right now, so I don't really know what a ring buffer *actually* is, HOWEVER, it seems to me that it would look something like this:
+
 ```
 buff
  [ 0xA 0xB 0xC ... 0xF ]
     ^
    ptr
 ```
+
 Where `ptr` is used to write in a spot, and then it gets incremented until it reaches 0xF. In general terms, that would be:
+
 ```
 ptr = startidx
 write_to_buffer(ptr)
@@ -59,6 +62,16 @@ write_to_buffer(ptr)
 > ...
 > ptr = (ptr + 1) % size
 ```
+
 I guess I'll start with a minimal API for it, and then when I get a fuller picture of the ISR's that I'm going to write, I'll use the API... I wonder if those operations are gonna be atomic, I don't wanna assume anything lol
 
 - Let me just commit the successful test first and then start implementing.
+
+- My heart almost stopped. I tried "Hello, world!", and the data looked corrupted. Then, after some tinkering, I realised that the frequency was very small. 9600 bits per second at 20kHz capture rate can miss bits, apparently.
+![Capturing at a low frequency](../../Assets/UARTEchoDriver/LowFreqCapture.png)
+- Increasing the frequency solved the issue, obviously~
+![Capture with increased frequency](../../Assets/UARTEchoDriver/HelloWorldSuccess.png)
+
+- I still can't picture how interrupt service routines work outside of assembly. How do I inject into that address space..? Is it an already-defined function somewhere in the interrupt header (assuming one exists...)
+- Looked into the interrupt header, it redirected me to the atomic header which contains a REALLY useful chunk of information that I would've otherwised missed. Hurray to low-level intuition... *now, we read even more*-
+- Should be a good stopping point for today. This marks day one of working on the UART Echo Driver, I really hope it finishes tomorrow (it won't).

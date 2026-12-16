@@ -1,9 +1,13 @@
+#include "ringbuffer.h"
+#include <avr/interrupt.h>
 #include <avr/io.h>
 #include <avr/sfr_defs.h>
 #include <stdint.h>
+#include <util/atomic.h>
 #include <util/delay.h>
 
-static void uart115200(void) {
+static void uart115200(void) { // btw, i kept this as is cuz it's funny that
+                               // 115200 is not allowed at double spd
 #define BAUD 9600
 #include <util/setbaud.h>
   UBRR0H = UBRRH_VALUE;
@@ -30,9 +34,15 @@ void UART_Transmit(uint8_t data) {
   UDR0 = data;
 }
 
+uint8_t UART_Receive(void) {
+  while (!(UCSR0A & _BV(RXC0)))
+    ;
+  return UDR0;
+}
+
 void UART_sendstr(
     const char *msg) { // Maybe I'll make it check the buffer continuously while
-                       // RX is working and terminate strings upon URXD
+                       // RX is working and terminate strings upon URXC
   for (int i = 0; msg[i]; ++i) {
     UART_Transmit(msg[i]);
   }
@@ -42,7 +52,7 @@ int main(void) {
   UART_init();
   _delay_ms(2000);
   // while (1)
-  UART_sendstr("ABCDE");
+  UART_sendstr("Hello, world!");
   while (1)
     ;
 }
