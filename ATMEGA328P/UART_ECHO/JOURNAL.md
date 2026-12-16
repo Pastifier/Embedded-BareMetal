@@ -30,7 +30,7 @@ I want to be able to send and receive payloads to and from the chip.
 
 ## Implementation Notes (from datasheet)
 
-The USART has to be initialized before any communication can take place. The initialization process normally consists of
+> The USART has to be initialized before any communication can take place. The initialization process normally consists of
 setting the baud rate, setting frame format and enabling the transmitter or the receiver depending on the usage. For interrupt
 driven USART operation, the global interrupt flag should be cleared (and interrupts globally disabled) when doing the
 initialization.
@@ -40,8 +40,9 @@ initialization.
 - Stopping for now and committing.
 
 - I'm not satisfied with my understanding of the BAUD rate calculations, especially because the logic analyzer isn't showing values that make sense. Need to debug:
--- The mode is asynchronous, so I'm going to have the mcu wait for a few seconds and start the capture before the first start bit.
--- It worked! Make-a-sensei, make-a-sensei :)
+- The mode is asynchronous, so I'm going to have the mcu wait for a few seconds and start the capture before the first start bit.
+- It worked! Make-a-sensei, make-a-sensei :)
+![Transmit Success](../../Assets/UARTEchoDriver/TransmitSuccess.png)
 
 - Okay, I don't have internet right now, so I don't really know what a ring buffer *actually* is, HOWEVER, it seems to me that it would look something like this:
 ```
