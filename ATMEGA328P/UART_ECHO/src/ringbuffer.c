@@ -43,7 +43,8 @@ uint8_t get_next_char(int lineIdx, int i) {
 int get_char_count(void) { return cCount; }
 
 void clear_buffer(void) {
-  for (int i = 0; i < RB_BUFFER_CAP + 20; ++i) // in case extra chars made it in
+  for (int i = 0; i < RB_BUFFER_SIZE + 20;
+       ++i) // in case extra chars made it in
     buff[i] = 0;
   cCount = 0;
 }
