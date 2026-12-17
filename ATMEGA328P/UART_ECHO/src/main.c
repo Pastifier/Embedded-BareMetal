@@ -6,7 +6,7 @@
 ISR(USART_RX_vect) { write_to_buffer(UDR0); }
 
 int main(void) {
-  (void)UART_Receive();
+  (void)UART_Receive;
 
   ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
     UART_init();
