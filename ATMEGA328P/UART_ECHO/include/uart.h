@@ -1,7 +1,9 @@
 #ifndef UART_H
 #define UART_H
 
+#include <avr/common.h>
 #include <avr/io.h>
+#include <avr/sfr_defs.h>
 
 static void uart9600(void) {
 #define BAUD 9600
@@ -19,9 +21,10 @@ static void uart9600(void) {
 void UART_init(void) {
   uart9600();
   // activate tx/rx
-  UCSR0B |= (_BV(TXEN0) | _BV(RXEN0));
+  UCSR0B |= (_BV(TXEN0) | _BV(RXEN0) | _BV(RXCIE0));
   // select async mode using UCSR0C?
   UCSR0C |= (_BV(USBS0) | (3 << UCSZ00));
+  SREG &= ~_BV(SREG_I);
 }
 
 void UART_Transmit(uint8_t data) {
