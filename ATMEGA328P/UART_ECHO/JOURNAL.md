@@ -92,6 +92,21 @@ Perfect
 - Alright, I finished the first draft of the implementation. I just need a way to test it (other than manually filling the buffer).
 - The problem with the logic analyzer is that the connection doesn't seem to be very consistent. Pulseview terminates the capture before I'm done, so I'm not sure what to do about that yet...
 - For now, I'll just commit and think on it
+- I wonder if I could write through the tty directly... Would it work? Does it assume a certain baud rate? I'm using 9600 in my code, but 115200 when uploading, does that affect it?
+- I'll `echo stuff >> /dev/ttyACM0` while capture is on at a low frequency just to see if it triggers something
+- Nonesense... And, it seems to reset the Arduino... I wonder if that's because the UART settings don't match...
+- The payload is sent across 7750uS... The word "stuff" is 40 bits long with 1 start bit for each character (5) and 2 stop bits for each one (10). 40+15=55 -> 55bits/7750us
+- or 1 stop bit for ... Man, there are too many options to consider with parity and all.
+- Okay. Apparently, the TTL/USB-UART from the computer drives the Data Terminal Ready (DTR) line, which causes the chip to reset LOL. See, this one's NOT on me.
+- Downloaded picocom.
+- So many problems lol... Let's fix as many as we can
+
+1. interrupt flag is apparently set to disabled on RESET
+2. ATOMIC_BLOCK would reset that to its unset state because the init is inside it
+3. ATOMIC_BLOCK isn't accounting for bits received while transmitting... I need to be more precise with my blocks, and perhaps, use the error flag registers.
+4. The ring buffer is insanely convoluted, and upon further observation, separation of concerns needs to be implemented.
+
+- Too many problems with the current design. I need to restructure.
 
 ## Implementation Notes (from datasheet, avr/interrupt.h, util/atomic.h)
 

@@ -18,6 +18,9 @@ static void uart9600(void) {
 #undef BAUD
 }
 
+void RX_disable(void) { UCSR0B &= ~_BV(RXEN0); }
+void RX_enable(void) { UCSR0B |= _BV(RXEN0); }
+
 void UART_init(void) {
   uart9600();
   // activate tx/rx
