@@ -24,7 +24,7 @@ void UART_init(void) {
   UCSR0B |= (_BV(TXEN0) | _BV(RXEN0) | _BV(RXCIE0));
   // select async mode using UCSR0C?
   UCSR0C |= (_BV(USBS0) | (3 << UCSZ00));
-  SREG &= ~_BV(SREG_I);
+  SREG |= _BV(SREG_I);
 }
 
 void UART_Transmit(uint8_t data) {
