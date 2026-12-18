@@ -4,6 +4,7 @@
 #include <avr/common.h>
 #include <avr/io.h>
 #include <avr/sfr_defs.h>
+#include <stdint.h>
 
 static void uart9600(void) {
 #define BAUD 9600
@@ -23,12 +24,10 @@ void RX_enable(void) { UCSR0B |= _BV(RXEN0); }
 
 void UART_init(void) {
   uart9600();
-  // activate tx/rx
   UCSR0B |= (_BV(TXEN0) | _BV(RXEN0) | _BV(RXCIE0));
-  // select async mode using UCSR0C?
-  UCSR0C |= (_BV(USBS0) | (3 << UCSZ00));
+  UCSR0C |= 3 << UCSZ00;
   SREG |= _BV(SREG_I);
-}
+} // 8N1
 
 void UART_Transmit(uint8_t data) {
   while (!(UCSR0A & _BV(UDRE0)))
@@ -48,6 +47,13 @@ void UART_sendstr(
   for (int i = 0; msg[i]; ++i) {
     UART_Transmit(msg[i]);
   }
+}
+
+void UART_sendnum(uint8_t num) {
+  do {
+    UART_Transmit((num % 10) + '0'); // yes, ik it's in reverse.
+    num /= 10;
+  } while (num != 0);
 }
 
 #endif // !UART_H

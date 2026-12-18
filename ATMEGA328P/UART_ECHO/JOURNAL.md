@@ -107,8 +107,107 @@ Perfect
 4. The ring buffer is insanely convoluted, and upon further observation, separation of concerns needs to be implemented.
 
 - Too many problems with the current design. I need to restructure.
+- I found a way to manually set the baudrate. picocom seems to hang when I have it open. Well, at least the overflow check works lol...
+![overflow check](../../Assets/UARTEchoDriver/TooManyBytes.png)
+- Another thing, I realised that the read_from_buff function doesn't have a condition lol
+- Okay, so. Apparently, there's 32K bytes of flash alone, so pointers are most definitely at least 16-bit... Meaning all pointer operations (my guess) will require atomic blocks...
+- I'm changing everything I can get away with to `uint8_t`. Also, I'm gonna limit the line size to a number that can actually fit in a `uint8_t`
+- Currently, my implementation assumes 16-bit pointer-arithmetic. I'm not sure how truncation works in AVR. I'll have the get_line_size and get_read_idx functions return an 8-bit value, that shouldn't require copying because an 8-bit CPU would have to use two registers to store a 16-bit value either way, and there should be an instruction to just look at the [L:H] bits of your choice (like the UBRR "register").
+- Also... I'm not sure the wrap-around arithmetic is correct either, something looks off LOL
+- Another thing I'm worried about is the sheer amount of atomic blocks. Technically speaking, if I have the read and write indeces be 8-bit variables, I wouldn't have to use the modulo operation. I wonder if the compiler would optimise for that or not. (Actually, I think it wouldn't cuz they're volatile).
+- Wait, does `return` exit the whole function or just the scope... -_-   Need to test that too lol
+- Does the source compile into 16-bit operations when doing indirection..?
+- Wait, the datasheet says that the instructions are 16 or 32 bits wide. I know that doesn't necessarily mean the CPU itself is 16/32 bits, but where did I come with the conclusion that it's 8-bit to begin with? Need to confirm.
+- Confirmed. It's 8-bit. Added it to implementation notes.
+- I'm really not sure how I can confirm the claim that the pointers are 16-bit... Maybe if I use sizeof and echo it somehow.
+- Okay. I'm starting to really like UART Tx, look!
+![Sizof pointer](../../Assets/UARTEchoDriver/SizeofPtr.png)
+
+```c
+  UART_sendstr("\nSend me something, bro...\nPlease...\nI haven't talked to "
+               "someone in ages..!\nTest num: ");
+  UART_sendnum(16);
+  UART_sendstr("\nSizeof ptr: ");
+  UART_sendnum(sizeof(uint8_t *));
+  UART_Transmit('\n');
+```
+
+- Size of `uint16_t` outputs `'2'`. Which means that it's in multiples of 8-bits. A 16-bit value is two 8-bit registers. Which all makes sense. Assuming the uint macros are to be trusted, pointers are 16-bits!
+- The thing that makes me suspect that my assumption regarding indirection and index operations is true is this:
+
+```asm
+0000017e <write_to_buffer>:
+ 17e:   9f b7           in      r25, 0x3f       ; 63
+ 180:   f8 94           cli
+ 182:   20 91 89 01     lds     r18, 0x0189     ; 0x800189 <cCount>
+ 186:   30 91 8a 01     lds     r19, 0x018A     ; 0x80018a <cCount+0x1>
+ 18a:   2f 5f           subi    r18, 0xFF       ; 255
+ 18c:   3f 4f           sbci    r19, 0xFF       ; 255
+ 18e:   30 93 8a 01     sts     0x018A, r19     ; 0x80018a <cCount+0x1>
+ 192:   20 93 89 01     sts     0x0189, r18     ; 0x800189 <cCount>
+ 196:   9f bf           out     0x3f, r25       ; 63
+ 198:   e0 91 8c 01     lds     r30, 0x018C     ; 0x80018c <writeIdx>
+ 19c:   f0 e0           ldi     r31, 0x00       ; 0
+ 19e:   e3 57           subi    r30, 0x73       ; 115
+ 1a0:   fe 4f           sbci    r31, 0xFE       ; 254
+ 1a2:   80 83           st      Z, r24
+ 1a4:   80 91 8c 01     lds     r24, 0x018C     ; 0x80018c <writeIdx>
+ 1a8:   8f 5f           subi    r24, 0xFF       ; 255
+ 1aa:   80 93 8c 01     sts     0x018C, r24     ; 0x80018c <writeIdx>
+ 1ae:   08 95           ret
+```
+
+- Notice how operations on writeIdx are done two registers at a time for loading `lds/ldi`
+- Same with readIdx in read_from_buffer:
+
+```asm
+ 1da:   80 91 8b 01     lds     r24, 0x018B     ; 0x80018b <readIdx>
+ 1de:   90 e0           ldi     r25, 0x00       ; 0
+ 1e0:   83 57           subi    r24, 0x73       ; 115
+ 1e2:   9e 4f           sbci    r25, 0xFE       ; 254
+```
+
+- I don't see sei anywhere, so I'm not sure if the atomic blocks are placed correctly...
+- Never mind, 0x3F (SREG) is being stored and out'd, which is in line with the promise made in `util/atomic.h`
+- I'll put the accesses in atomic blocks as well then.
+- I wonder if it's actually the case. I think I want to use a preincrement to see if the instructions would give "inc"
+- Okay, it's doing a weird thing where it's subtracting the immediate UINT8_MAX to add 1 instead of inc, but both are one clock cycle, so eh. I don't care. What's really bugging me is that it's loading from sram and that FEELS like a wasted instruction if I had thought about my program's memory layout better...
+
+- Time to test whether reception works properly
+
+```c
+uint8_t UART_Receive(void) {
+  while (!(UCSR0A & _BV(RXC0)))
+    ;
+  uint8_t ret = UDR0;
+  UART_Transmit(ret);
+  return ret;
+}
+```
+
+- Okay. Seems to work
+
+- Hngh...
+![Buffer isn't tracking properly](../../Assets/UARTEchoDriver/DuplicationNation.png)
+- It's clearing alright, but something's not updating properly. I'm assuming it's the read pointer
+- Also, I get it now, indirection isn't an issue for concurrency. The problem is shared variable reads
+- IT WORKS OMG IT WORKS IT FINALLY WORKED THREE DAYS OF THIS AHAHAHAHAHHA
+![WORKS](../../Assets/UARTEchoDriver/WORKS.png)
+- Now, testing huge payload
+![Good enough for now!](../../Assets/UARTEchoDriver/GoodEnoughForNow.png)
+
+## Final Thoughts
+Man, oh, man: what a project! This was genuinely frustrating in the most beautiful way. I feel way more confident in my ability to write code solely from concept. The whole ring-buffer thing seems overkill for what I'm trying to do. I'll revise this when I get to the STM32/ESP32 sections with a more robust error-handling design.
+
+## Things I Would Work On
+As I said, I allocated three days for this project, and I didn't have internet for most of that time period. I think I still need to work on my debugging without a debugger available. I never appreciated GDB more in my entire life. Another thing I want to work on is the error handling. I chose a ring buffer because I thought I'd have to buffer commands while stuff is happening in the main thread, but I never got to that point, so I didn't really have to check for dropped bits, and I didn't use the UART error flags provided by the chip. For Emran's attention-to-detail standards, this project isn't quite up there. I did, however, have very limited time, so: there's that! (cope)
+
 
 ## Implementation Notes (from datasheet, avr/interrupt.h, util/atomic.h)
+
+> The Atmel® ATmega328P is a low-power CMOS 8-bit microcontroller based on the AVR® enhanced RISC architecture. By
+> executing powerful instructions in a single clock cycle, the ATmega328P achieves throughputs approaching 1MIPS per MHz
+> allowing the system designer to optimize power consumption versus processing speed.
 
 > The USART has to be initialized before any communication can take place. The initialization process normally consists of
 > setting the baud rate, setting frame format and enabling the transmitter or the receiver depending on the usage. For interrupt
