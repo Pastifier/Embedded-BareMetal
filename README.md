@@ -61,8 +61,11 @@ Playing around with Baremetal Embedded Programming in MCU's such as ESP32, STM32
 
 <details>
   <summary>UART Ring-Buffer Echo Driver</summary>
+
 > Using the UART peripheral, I aim to send, receive, and parse data to trigger an action
 > (e.g. "drive PB5 -> HIGH")
+
+[Source Code](https://github.com/Pastifier/Embedded-BareMetal/tree/main/ATMEGA328P/UART_ECHO)
 
 ## AI Usage
 
