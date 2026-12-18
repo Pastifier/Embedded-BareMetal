@@ -37,6 +37,8 @@ Playing around with Baremetal Embedded Programming in MCU's such as ESP32, STM32
 > Using the logic analyzer, I aim to capture samples from the Arduino UNO pins directly
 > without the Arduino IDE or using sketches (baremetal)
 
+[Source Code](https://github.com/Pastifier/Embedded-BareMetal/tree/main/LogicAnalyzer)
+
 ## AI Usage
 
 - Google AI summary
