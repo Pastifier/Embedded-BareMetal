@@ -47,9 +47,54 @@ Playing around with Baremetal Embedded Programming in MCU's such as ESP32, STM32
 - Installing the correct driver using zadig
 
 ## Media
+
 ![First test](./Assets/LogicAnalyzer/FirstDataGraph.png)
 ![Using logic analyzer to read very fast signals](./Assets/LogicAnalyzer/VeryFast.png)
 
 ## References
+
 - [Arduino UNO Pinout](https://content.arduino.cc/assets/A000066-full-pinout.pdf)
+
+</details>
+
+<details>
+  <summary>UART Ring-Buffer Echo Driver</summary>
+> Using the UART peripheral, I aim to send, receive, and parse data to trigger an action
+> (e.g. "drive PB5 -> HIGH")
+
+## AI Usage
+
+- Google AI Summary
+- ChatGPT&Claude to explain the USART0 diagram (pg 144)
+
+## Learning Outcomes
+
+- UART working principles
+- RS-232
+- Interrupt Service Routine (ISR)
+- Interrupt Vector Table (IVR)
+- Using Logic Analyzer to verify data integrity
+- TLL/USB-UART (DTR line)
+- Atomic operations/operations on shared-registers
+- Using stty to connect to serial
+- Interrupt/main-routine-driven Consumer-Producer model
+
+## Media
+
+![Transmit Success](./Assets/UARTEchoDriver/TransmitSuccess.png)
+![text](./Assets/UARTEchoDriver/LowFreqCapture.png)
+![text](./Assets/UARTEchoDriver/SizeofPtr.png)
+![text](./Assets/UARTEchoDriver/DuplicationNation.png)
+![text](./Assets/UARTEchoDriver/WORKS.png)
+![text](./Assets/UARTEchoDriver/GoodEnoughForNow.png)
+
+## References
+
+- [Arduino UNO Pinout](https://content.arduino.cc/assets/A000066-full-pinout.pdf)
+- [AVR Libc Documentation](https://www.nongnu.org/avr-libc/user-manual/index.html)
+- Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet (To get a general idea of the chip)
+- [Article: ATMega Interrupts](https://www.arxterra.com/10-atmega328p-interrupts/)
+- [AVR Libc Set Baud Utility](https://www.nongnu.org/avr-libc/user-manual/group__util__setbaud.html)
+- [Rohde Schwartz Understanding UART](https://www.rohde-schwarz.com/us/products/test-and-measurement/essentials-test-equipment/rs-essentials-digital-oscilloscopes/understanding-uart_254524.html)
+
 </details>
